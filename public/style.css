@@ -177,9 +177,13 @@ body.nature .brand-mark{background:radial-gradient(circle at 35% 35%, var(--natu
 .place-card{
   background:var(--bg-panel-raised);border:1px solid var(--line);border-radius:10px;
   padding:12px 14px;display:flex;flex-direction:column;gap:6px;transition:border-color .15s;
-  text-align:left;width:100%;cursor:pointer;
 }
 .place-card:hover,.place-card.active{border-color:var(--violet-dim);}
+.place-card-main{
+  display:flex;flex-direction:column;gap:6px;width:100%;padding:0;
+  border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;
+}
+.place-card-main:focus-visible{outline:2px solid var(--violet);outline-offset:4px;border-radius:4px;}
 .place-card-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;}
 .place-name{font-family:var(--font-display);font-size:14px;font-weight:500;overflow-wrap:anywhere;}
 .place-score{font-family:var(--font-mono);font-size:14px;font-weight:600;white-space:nowrap;}
