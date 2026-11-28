@@ -615,22 +615,26 @@ function renderPlaces() {
     const noiseClass = p.noise == null ? 'unknown' : p.noise < 15 ? 'peaceful' : p.noise < 40 ? 'some' : 'busy';
     const hours = hoursInfo(p);
     const stop = e => e.stopPropagation();
-    const card = el('div', { class: 'place-card', role: 'button', tabindex: '0', 'data-id': p.id,
-        'aria-label': `${p.name}, ${nature ? 'calm' : 'silence'} score ${score}. Show on map.` },
-      el('div', { class: 'place-card-top' },
-        el('span', { class: 'place-num', style: `background:${color}`, text: String(idx + 1) }),
-        el('span', { class: 'place-name', text: p.name }),
-        el('span', { class: 'place-score', style: `color:${color}`, text: scoreLabel(score, p.mode) })),
-      el('div', { class: 'place-meta' }, el('span', { class: 'cat', text: p.category }), ` · ${formatDistance(p._d)} away`),
-      el('div', { class: 'place-why', text: why }),
-      el('div', { class: 'place-status' },
-        nature ? el('span', { class: `noise ${noiseClass}`, text: p.noise_level }) : null,
-        el('span', { class: 'badge', text: scoreLabel(score, p.mode) }),
-        hours && hours.calmNow ? el('span', { class: 'open-badge open', text: 'Usually calm at this hour' }) : null,
-        hours && hours.status ? el('span', { class: `open-badge ${hours.status.open ? 'open' : 'closed'}`,
-          text: `${hours.status.open ? 'Open now' : 'Closed now'} · ${hours.status.detail}` }) : null),
-      hours ? el('div', { class: 'place-hours', text: `Hours: ${hours.text}` }) : null,
-      hours && hours.tip ? el('div', { class: 'place-tip', text: hours.tip }) : null,
+    const card = el('article', { class: 'place-card', 'data-id': p.id },
+      el('button', {
+        type: 'button', class: 'place-card-main',
+        'aria-label': `Show ${p.name} on map. ${nature ? 'Calm' : 'Silence'} score: ${score}.`,
+        onclick: open
+      },
+        el('div', { class: 'place-card-top' },
+          el('span', { class: 'place-num', style: `background:${color}`, text: String(idx + 1) }),
+          el('span', { class: 'place-name', text: p.name }),
+          el('span', { class: 'place-score', style: `color:${color}`, text: scoreLabel(score, p.mode) })),
+        el('div', { class: 'place-meta' }, el('span', { class: 'cat', text: p.category }), ` · ${formatDistance(p._d)} away`),
+        el('div', { class: 'place-why', text: why }),
+        el('div', { class: 'place-status' },
+          nature ? el('span', { class: `noise ${noiseClass}`, text: p.noise_level }) : null,
+          el('span', { class: 'badge', text: scoreLabel(score, p.mode) }),
+          hours && hours.calmNow ? el('span', { class: 'open-badge open', text: 'Usually calm at this hour' }) : null,
+          hours && hours.status ? el('span', { class: `open-badge ${hours.status.open ? 'open' : 'closed'}`,
+            text: `${hours.status.open ? 'Open now' : 'Closed now'} · ${hours.status.detail}` }) : null),
+        hours ? el('div', { class: 'place-hours', text: `Hours: ${hours.text}` }) : null,
+        hours && hours.tip ? el('div', { class: 'place-tip', text: hours.tip }) : null),
       el('div', { class: 'place-actions' },
         el('a', { href: directionsUrl(p), target: '_blank', rel: 'noopener noreferrer', text: 'Directions ↗', onclick: stop, onkeydown: stop }),
         el('button', { type: 'button', class: 'link-btn', text: 'Share', onclick: e => { stop(e); sharePlace(p); }, onkeydown: stop }),
@@ -640,8 +644,6 @@ function renderPlaces() {
         el('span', { class: 'spacer' }),
         heartButton(p, 'heart'))
     );
-    card.addEventListener('click', open);
-    card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
     return card;
   });
   els.list.replaceChildren(...cards);
