@@ -13,6 +13,9 @@ It's a small experiment in treating missing data as meaningful rather than as a 
 ## Live Project
 https://silence-map.vercel.app/
 
+## Preview of accessibility upgrade
+https://silence-bt8cgajd1-ujwal.vercel.app/
+
 ## Features
 
 - **Live GPS** — "My location" finds quiet spots around you, with a pulsing marker and accuracy ring. **Live** mode follows you as you move and refreshes the list automatically. If location is blocked, it explains how to fix it instead of failing silently.
